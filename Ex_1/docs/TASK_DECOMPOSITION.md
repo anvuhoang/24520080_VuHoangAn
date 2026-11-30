@@ -59,13 +59,13 @@
 
 ## Commit Plan
 
-| Commit | Scope | Description |
-| ------ | ----- | ----------- |
-| 1 | `chore(ex1)` | scaffold lab 5 client and server with rules and env example (`64d87d6`) |
-| 2 | `docs(ex1)` | add task decomposition and initial prompt log |
-| 3 | `feat(ex1)` | add pure reducer, split context and zero-effect evidence grid (Sprint 1) |
-| 4 | `feat(ex1)` | add 60fps vertical reels and Mongoose 8 atomic $inc backend (Sprint 2) |
-| 5 | `feat(ex1)` | add leak-free WebSocket hook, Change Streams and Firebase v10+ auth guard |
-| 6 | `feat(ex1)` | add WebMCP agentic hooks, llms.txt and ChatWorkspace (Sprint 3) |
-| 7 | `test(ex1)` | add client and server unit and integration tests |
-| 8 | `docs(ex1)` | add AI failure audit, lessons learned and record commit hashes |
+| Commit | Hash | Scope | Description |
+| ------ | ---- | ----- | ----------- |
+| 1 | `64d87d6` | `chore(ex1)` | scaffold lab 5 client and server with rules and env example |
+| 2 | `777269b` | `docs(ex1)` | add task decomposition and initial prompt log |
+| 3 | `07a6818` | `feat(ex1)` | add pure reducer, split context and zero-effect evidence grid (Sprint 1) |
+| 4 | `5fbe0c8` | `feat(ex1)` | add 60fps vertical reels and Mongoose 8 atomic $inc backend (Sprint 2) |
+| 5 | `7287c75` | `feat(ex1)` | add leak-free WebSocket hook, Change Streams and Firebase v10+ auth guard |
+| 6 | `ad5b0d4` | `feat(ex1)` | add WebMCP agentic hooks, llms.txt and ChatWorkspace (Sprint 3) |
+| 7 | `5f0223b` | `test(ex1)` | add client and server unit and integration tests |
+| 8 | pending | `docs(ex1)` | add AI failure audit, lessons learned and record commit hashes |
