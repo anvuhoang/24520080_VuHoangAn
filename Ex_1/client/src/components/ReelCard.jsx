@@ -84,7 +84,7 @@ export default function ReelCard({ clip = {}, onEndorse }) {
       <video
         ref={videoRef}
         className={styles.video}
-        src={videoUrl}
+        src={videoUrl || undefined}
         muted={isMuted}
         loop
         playsInline
