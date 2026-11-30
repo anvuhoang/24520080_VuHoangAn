@@ -1,0 +1,19 @@
+# Project: UIT-S3T Lab 5 — #JusticeForHimassTanVuu Evidence & Real-Time Hub
+# Purpose: High-frequency handcam telemetry archive, real-time appeal rooms, and W3C WebMCP agent tools.
+
+# Verified Endpoints
+GET /api/v2/reels
+  Returns paginated evidence reels with FPS, vertical recoil degree, sync offset, and endorsement counts.
+
+PATCH /api/v2/reels/:id/endorse
+  Atomically increments reel endorsements via MongoDB $inc.
+
+GET /api/v2/rooms/:roomId/messages
+  Fetches recent messages for appeal-hub or hen-ho-tactical rooms.
+
+POST /api/v2/rooms/:roomId/messages
+  Requires Authorization: Bearer <Firebase ID token>.
+
+# WebMCP Tools & Safety Policies
+- Read Autonomous: `searchEvidenceClips` (readOnlyHint: true) executes read-only client queries within rate limits.
+- Mutation Restriction: `sendSupportMessage` (readOnlyHint: false) requires explicit human confirmation via `client.requestUserInteraction()` before executing any network POST.
