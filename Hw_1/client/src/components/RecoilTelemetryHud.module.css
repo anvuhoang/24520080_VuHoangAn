@@ -1,0 +1,85 @@
+.hud {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  width: min(15rem, 100%);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-scrim);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  margin: 0;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.nominal {
+  background: var(--color-success);
+  color: var(--color-success-ink);
+}
+
+.marginal {
+  background: var(--color-warning);
+  color: var(--color-warning-ink);
+}
+
+.desync {
+  background: var(--color-danger);
+  color: var(--color-danger-ink);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--space-3);
+  width: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.metrics dt {
+  color: var(--color-text-muted);
+}
+
+.metrics dd {
+  margin: 0;
+  text-align: end;
+}
+
+.marquee {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--color-primary);
+}
+
+.track {
+  display: inline-block;
+  font-style: normal;
+  animation: marquee 12s linear infinite;
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
