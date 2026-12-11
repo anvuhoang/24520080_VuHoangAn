@@ -1,0 +1,47 @@
+{
+  "name": "lab6",
+  "private": true,
+  "type": "module",
+  "description": "Lab 6 Exercise: #JusticeForHimassTanVuu evidence feed, signed direct media upload and a web-dev audit MCP server",
+  "workspaces": [
+    "shared/contracts",
+    "Ex_1",
+    "Ex_0",
+    "Ex_2"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p Ex_3/e2e",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run test --workspaces --if-present",
+    "e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run audit && npm run e2e",
+    "audit": "node Ex_2/scripts/self-audit.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.0",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@playwright/mcp": "^0.0.87",
+    "@playwright/test": "^1.66.0",
+    "@smithy/protocol-http": "^5.6.2",
+    "@smithy/signature-v4": "^5.7.6",
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.2",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "firebase-tools": "^15.39.0",
+    "globals": "^17.15.0",
+    "mongodb-memory-server": "^10.4.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.2"
+  },
+  "overrides": {
+    "mongodb": "6.22.0"
+  }
+}
