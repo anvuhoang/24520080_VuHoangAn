@@ -1,0 +1,6 @@
+# Agents and crawlers may read the page and the machine directory, not the API.
+User-agent: *
+Allow: /$
+Allow: /llms.txt
+Allow: /assets/
+Disallow: /

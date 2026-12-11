@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #0b0f19;
+  --color-surface: #131b2e;
+  --color-scrim: rgb(11 15 25 / 82%);
+  --color-text: #f8fafc;
+  --color-text-muted: #cbd5e1;
+  --color-primary: #38bdf8;
+  --color-primary-ink: #082f49;
+  --color-success: #4ade80;
+  --color-success-ink: #052e16;
+  --color-warning: #fbbf24;
+  --color-warning-ink: #451a03;
+  --color-danger: #fca5a5;
+  --color-danger-ink: #450a0a;
+  --color-border: #7c8aa5;
+  --color-focus: #facc15;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 9999px;
+  --tap-target: 2.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button {
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+button[aria-disabled='true'] {
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
