@@ -1,0 +1,36 @@
+/* Slide 32: the layout follows the width of the workspace, not of the window. */
+.chat-workspace-container { container-type: inline-size; container-name: chatWorkspace; }
+
+.chat-grid { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.drawer-toggle { display: none; }
+
+.chat-drawer, .chat-room { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.chat-drawer ul, .chat-log ol { margin: 0; padding: 0; list-style: none; }
+.chat-drawer ul { display: grid; gap: var(--space-2); }
+.chat-drawer button { display: grid; width: 100%; text-align: start; }
+.chat-drawer button[aria-current='true'] { border-color: var(--color-accent); border-width: 2px; }
+.chat-drawer small { color: var(--color-text-muted); }
+
+.chat-room { display: flex; flex-direction: column; min-width: 0; height: min(40rem, calc(100dvh - 11rem)); min-height: 24rem; }
+.chat-room header p { margin: 0; }
+.chat-log { flex: 1; min-height: 0; margin: var(--space-3) 0; overflow-y: auto; }
+.chat-log ol { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.chat-bubble { align-self: flex-start; max-width: min(34rem, 85%); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bubble); color: var(--color-text); }
+.chat-bubble-own { align-self: flex-end; background: var(--color-bubble-own); }
+.chat-bubble p { margin: 0; }
+.chat-meta { color: var(--color-text-muted); font-size: 0.875rem; }
+.chat-meta strong { color: var(--color-text); }
+.chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.composer p { margin: var(--space-1) 0 0; }
+.composer-row { display: flex; gap: var(--space-2); }
+.drawer-toggle, .chat-send-btn { min-height: 44px; min-width: 44px; }
+
+@container chatWorkspace (max-width: 600px) {
+  .chat-grid { grid-template-columns: minmax(0, 1fr); }
+  .drawer-toggle { display: inline-block; justify-self: start; }
+  .chat-drawer { display: none; }
+  /* the state is on the button (aria-expanded); the drawer only mirrors it */
+  .chat-drawer[data-open='true'] { display: block; }
+}

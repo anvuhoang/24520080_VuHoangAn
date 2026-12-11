@@ -1,0 +1,5 @@
+# The page may be read; the API is for signed-in people only.
+User-agent: *
+Allow: /$
+Allow: /assets/
+Disallow: /
