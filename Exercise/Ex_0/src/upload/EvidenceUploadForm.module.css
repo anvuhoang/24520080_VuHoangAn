@@ -1,0 +1,116 @@
+/* Exercise/Ex_0/src/upload/EvidenceUploadForm.module.css */
+.panel {
+  padding: var(--space-lg);
+  border: 2px solid var(--color-divider);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.title {
+  margin: 0 0 var(--space-md);
+  font-size: 1.25rem;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.progressRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  margin: 0 0 var(--space-sm);
+}
+
+.progress {
+  flex: 1 1 10rem;
+  height: 0.75rem;
+  accent-color: var(--color-accent);
+}
+
+.status {
+  margin: var(--space-sm) 0 0;
+  min-height: 1.5em;
+  color: var(--color-muted);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.input,
+.textarea,
+.file {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-raised);
+  color: var(--color-text);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+/* a danger colour AND a dashed edge, not colour alone */
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'],
+.file[aria-invalid='true'] {
+  border-style: dashed;
+  border-color: var(--color-danger);
+}
+
+/* one line is kept for the message, so nothing moves when it appears */
+.error {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+}
+
+.primary[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
