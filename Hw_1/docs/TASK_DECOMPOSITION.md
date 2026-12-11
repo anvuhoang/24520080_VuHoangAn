@@ -1,6 +1,10 @@
-# TASK_DECOMPOSITION.md — Lab 5 · Homework 1: #JusticeForHimassTanVuu Telemetry Reels
+# TASK_DECOMPOSITION.md — Lab 5 · Homework 1: Telemetry Reels (WBS)
 
-Source: Lab 5 deck, slide 19 (specification) and slide 30 (code contract).
+> Goal: `#JusticeForHimassTanVuu` telemetry reels: a vertical feed with a recoil HUD and derived filters, and one signature per voter counted exactly once.
+> Stack: React 19 · Vite 7 · Express 5 · Mongoose 8 · plain JSX. All work follows [project-rules.md](project-rules.md).
+> Source: Lab 5 deck, slides 19 and 30. Prompt numbers are the rows of [PROMPT_LOG.md](PROMPT_LOG.md).
+
+---
 
 ## Contract
 
@@ -11,18 +15,6 @@ Source: Lab 5 deck, slide 19 (specification) and slide 30 (code contract).
 | `POST /api/v2/reels/:id/signatures` | `201 { _id, endorsements, signedByMe }` · `400` bad id · `404` · `409 { error, endorsements }` already signed · `429` |
 | `PATCH /api/v2/reels/:id/endorse` | the same handler (slide 19 names this one) |
 
-## Blocks
-
-| # | Block | Done when |
-| - | ----- | --------- |
-| 1 | Models `EvidenceReel`, `AppealSignature` with the unique index `{ reelId, voterHash }` | a second signature is refused by MongoDB |
-| 2 | Voter cookie, rate limit | forged cookie replaced; same fingerprint from another address |
-| 3 | Endorsement in a transaction, `409` on E11000 | 10 concurrent requests of one voter count once; 10 voters count 10; a failed insert leaves nothing |
-| 4 | Reels feed: scroll-snap `100dvh`, IntersectionObserver `0.75`, guarded `play()` | one reel plays at a time in a real browser |
-| 5 | Telemetry HUD: NOMINAL ≥ 59.4, MARGINAL ≥ 55, else DESYNC; marquee | boundaries tested; marquee stops with the video and with reduced motion |
-| 6 | Filters by player and stage, derived while rendering; requests with `AbortController` | filtering sends no request; unmount aborts |
-| 7 | Browser check: axe, three widths, playback, signing | `npm run check:browser` all PASS |
-
 ## Choices that differ from the deck
 
 | Deck | Here | Why |
@@ -32,10 +24,49 @@ Source: Lab 5 deck, slide 19 (specification) and slide 30 (code contract).
 | Mongoose 8 | Mongoose 8, MongoDB driver pinned to 6.22.0 | see audit #5 |
 | `calcZoneDelta` (not defined) | recoil minus the average of the same server | needed a definition |
 
-## Commit plan
+---
 
-| # | Message | Paths |
-| - | ------- | ----- |
-| 1 | `feat(hw1): reels API with one signature per voter in a transaction` | `Hw_1/server` |
-| 2 | `feat(hw1): telemetry reels feed with HUD, filters and browser check` | `Hw_1/client` |
-| 3 | `docs(hw1): rules, decomposition, prompt log, failure audit and verification` | `Hw_1/docs` |
+## Block 1 — Signature API
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 1.1 | P2 | `EvidenceReel` and `AppealSignature` with the unique index `{ reelId, voterHash }` | `server/src/models/` |
+| 1.2 | P2 | Signed voter cookie, HMAC fingerprint and rate limit | `server/src/middleware/voter.js`, `rateLimit.js` |
+| 1.3 | P2 | Reels routes: transaction with `$inc` and signature, `409` on a duplicate | `server/src/routes/reels.js`, `app.js`, `index.js`, `seed.js` |
+
+---
+
+## Block 2 — Telemetry reels feed
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 2.1 | P3 | Scroll-snap feed with `IntersectionObserver` `0.75` and guarded `play()` | `client/src/components/ReelCard.jsx` |
+| 2.2 | P3 | Recoil HUD with CSS marquee and `prefers-reduced-motion` | `client/src/components/RecoilTelemetryHud.jsx` |
+| 2.3 | P3 | Filters derived during render, requests with `AbortController` | `client/src/components/FilterBar.jsx`, `utils/`, `hooks/useAsync.js` |
+
+---
+
+## Block 3 — Real-browser check
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 3.1 | P4 | Edge: axe, three widths, playback, signing | `client/scripts/browser-check.mjs` |
+
+---
+
+## Block 4 — Automated Test Suite (Flat `tests/`)
+
+| Scope | Test Files |
+| ----- | ---------- |
+| Client (`client/tests/`) | `utils.test.js`, `ReelCard.test.jsx`, `App.test.jsx` |
+| Server (`server/tests/`) | `endorse.test.js`, `voter.test.js` |
+
+---
+
+## Commit Plan
+
+| Commit | Hash | Scope | Description |
+| ------ | ---- | ----- | ----------- |
+| 1 | `4670a2b` | `feat(hw1)` | reels API with one signature per voter in a transaction |
+| 2 | `9566193` | `feat(hw1)` | telemetry reels feed with HUD, filters and browser check |
+| 3 | `4c71030` | `docs(hw1)` | rules, decomposition, prompt log, failure audit and verification |

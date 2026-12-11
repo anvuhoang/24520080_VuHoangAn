@@ -1,6 +1,10 @@
-# TASK_DECOMPOSITION.md — Lab 5 · Homework 2: Agentic WebMCP Evidence Copilot
+# TASK_DECOMPOSITION.md — Lab 5 · Homework 2: Agentic WebMCP Evidence Copilot (WBS)
 
-Source: Lab 5 deck, slide 20 (specification) and slide 31 (code contract).
+> Goal: one page for people and for browser agents: three typed WebMCP tools, a consent gate on the one that writes, `llms.txt` and prompt-injection boundaries.
+> Stack: React 19 · Vite 7 · Express 5 · Zod 4 · plain JSX. All work follows [project-rules.md](project-rules.md).
+> Source: Lab 5 deck, slides 20 and 31. Prompt numbers are the rows of [PROMPT_LOG.md](PROMPT_LOG.md).
+
+---
 
 ## Contract specification (slide 31)
 
@@ -23,17 +27,6 @@ cd Hw_2/client && npm install && npm run dev    # page on http://localhost:5173
 
 WebMCP is behind a flag in the browsers tried. Start Edge or Chrome with `--enable-features=WebMCP,WebMCPTesting`. Without it the page works the same, and the "Agent tool console" runs the same three tools.
 
-## Blocks
-
-| # | Block | Done when |
-| - | ----- | --------- |
-| 1 | Read-only API with a rate limit | the third request over a limit of 2 is `429` |
-| 2 | Zod schemas, sanitizer, shared actions | bad, hidden-character and invented input is refused before the question |
-| 3 | Registry and hook, teardown by `AbortController` | StrictMode registers each tool once; unmount removes all |
-| 4 | Consent dialog | nothing stored after "no", Enter on first focus, or abort |
-| 5 | `llms.txt`, `robots.txt` | both served as text |
-| 6 | Real-browser check of the real WebMCP | `npm run check:browser` all PASS |
-
 ## Choices that differ from the deck
 
 | Deck | Here | Why |
@@ -45,10 +38,48 @@ WebMCP is behind a flag in the browsers tried. Start Edge or Chrome with `--enab
 | `readOnlyHint` at the top of the tool | inside `annotations` | audit #5 |
 | `verifiedData` from the agent | numbers read from the server | audit #6 |
 
-## Commit plan
+---
 
-| # | Message | Paths |
-| - | ------- | ----- |
-| 1 | `feat(hw2): read-only evidence API with a rate limit` | `Hw_2/server` |
-| 2 | `feat(hw2): WebMCP tools with consent gate, llms.txt and browser check` | `Hw_2/client` |
-| 3 | `docs(hw2): rules, contract, prompt log, failure audit and verification` | `Hw_2/docs` |
+## Block 1 — Read-only evidence API
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 1.1 | P2 | Reels, telemetry, ban log and chat with a limit of 100 requests per minute | `server/src/app.js`, `data.js`, `index.js` |
+
+---
+
+## Block 2 — WebMCP tools and consent gate
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 2.1 | P3 | Zod schemas, sanitizer and the actions shared by buttons and tools | `client/src/agent/schemas.js`, `actions.js`, `security/sanitize.js` |
+| 2.2 | P3 | Registry and hook with teardown by `AbortController` | `client/src/agent/webmcpRegistry.js`, `useWebMcpTools.js` |
+| 2.3 | P3 | Consent dialog and panels | `client/src/components/`, `hooks.js`, `App.jsx` |
+| 2.4 | P3 | Agent metadata and crawler rules | `client/public/llms.txt`, `robots.txt` |
+
+---
+
+## Block 3 — Real-browser check
+
+| ID | Prompt | Task | Output |
+| -- | ------ | ---- | ------ |
+| 3.1 | P4 | The tools through Edge's own `document.modelContext` | `client/scripts/browser-check.mjs` |
+
+---
+
+## Block 4 — Automated Test Suite (Flat `tests/`)
+
+| Scope | Test Files |
+| ----- | ---------- |
+| Client (`client/tests/`) | `actions.test.js`, `App.test.jsx` |
+| Server (`server/tests/`) | `app.test.js` |
+
+---
+
+## Commit Plan
+
+| Commit | Hash | Scope | Description |
+| ------ | ---- | ----- | ----------- |
+| 1 | `aad5a7d` | `feat(hw2)` | read-only evidence API with a rate limit |
+| 2 | `7f13867` | `feat(hw2)` | WebMCP tools with consent gate, llms.txt and browser check |
+| 3 | `22635be` | `docs(hw2)` | rules, contract, prompt log, failure audit and verification |
