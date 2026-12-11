@@ -1,0 +1,19 @@
+{
+  "name": "lab5-hw3-local",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node stack.mjs",
+    "check:browser": "node check-browser.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "firebase-tools": "^15.39.0",
+    "lighthouse": "^13.0.0",
+    "mongodb-memory-server": "^10.4.0",
+    "playwright": "^1.55.0",
+    "ws": "^8.18.0"
+  },
+  "overrides": { "mongodb": "6.22.0" }
+}
