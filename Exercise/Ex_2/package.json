@@ -1,0 +1,21 @@
+{
+  "name": "@lab6/mcp-audit-server",
+  "private": true,
+  "type": "module",
+  "description": "MCP server (SDK v2, stdio) with web-dev audit tools, and a bounded ToolLoopAgent that uses them",
+  "bin": {
+    "mcp-audit-server": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "ai": "^7.1.4",
+    "zod": "^4.6.7",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "typescript": "~6.0.3"
+  }
+}
