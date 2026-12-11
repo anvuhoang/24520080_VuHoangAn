@@ -12,7 +12,7 @@
 | 4 | 2026-12-11 | 6 | A local stack (replica set, Firebase Auth emulator, Pusher double) and a check in Edge with two users, axe and Lighthouse. | Modified | The emulator popup was clicked before it was ready; the sign-in step now retries. All 28 checks pass, accessibility 100. | `5f1dbc7` |
 | 5 | 2026-12-11 | tests | Break key behaviours on purpose, one at a time. | Modified | 14 of 15 caught; the token format check had no test (audit #8). Added one: 22 server tests. | `804807c` |
 | 6 | 2026-12-11 | 7 | Run the deploy commands from a clean copy in production mode. | Modified | A busy port still printed "running"; fixed here and in Homeworks 1 and 2 (audit #7). | `804807c` |
-| 7 | 2026-12-11 | 7 | Guide the student through Atlas, Firebase, Pusher and Render. | Open | First Render deploy: the build succeeded, the start failed while connecting to MongoDB Atlas. Not deployed yet. | — |
+| 7 | 2026-12-11 | 7 | Guide the student through Atlas, Firebase, Pusher and Render. | Modified | The first Render start failed while connecting to MongoDB Atlas; a later deploy started. Google sign-in needed the Render domain in Firebase, and the Pusher key pair was replaced. Live at https://two4520080-vuhoangan.onrender.com. | — |
 
 ---
 

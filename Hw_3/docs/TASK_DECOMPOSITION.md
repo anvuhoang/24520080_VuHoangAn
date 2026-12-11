@@ -43,7 +43,7 @@ With real accounts and for deployment: [DEPLOY.md](DEPLOY.md).
 | `reconnectChangeStream(err)` (not defined) | retry, resume token, lost-history fallback | audit #4 |
 | `disconnect()` when the room hook cleans up | one client per session | audit #5 |
 
-**Deployment is still open:** the steps are in [DEPLOY.md](DEPLOY.md).
+**Live:** https://two4520080-vuhoangan.onrender.com — steps and checks in [DEPLOY.md](DEPLOY.md).
 
 ---
 
@@ -73,7 +73,7 @@ With real accounts and for deployment: [DEPLOY.md](DEPLOY.md).
 | -- | ------ | ---- | ------ |
 | 3.1 | P4 | Replica set, Auth emulator, Pusher double and a two-user check | `local/stack.mjs`, `fake-pusher.mjs`, `check-browser.mjs` |
 | 3.2 | P6 | Deploy commands tried in production mode | `docs/DEPLOY.md` |
-| 3.3 | P7 | Live deployment (open) | — |
+| 3.3 | P7 | Live deployment on Render with Atlas, Firebase and Pusher | https://two4520080-vuhoangan.onrender.com |
 
 ---
 

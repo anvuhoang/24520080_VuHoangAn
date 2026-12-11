@@ -85,7 +85,7 @@
 
 ## What Was Not Verified
 
-- **Not deployed yet**; real Google sign-in, real Pusher and Atlas are untested. The local stack uses the Firebase emulator, a Pusher double and an in-memory replica set.
+- **On the live service** only `healthz`, the `401`, the Google popup and the signed-out page were checked by script. Chat with real accounts was tried by hand by the student; the two-user check (20 messages, one WebSocket, signed-in Lighthouse) ran only against the local stack with the Firebase emulator and the Pusher double.
 - `npm audit` (server): two MongoDB driver advisories (SRV validation, OIDC) are fixed only in driver 7.8+, which needs Mongoose 9; the deck asks for Mongoose 8. The app does not use OIDC. SRV matters for Atlas `mongodb+srv` addresses if DNS is attacked.
 - `local/` has advisories inside `firebase-tools`; it is not deployed.
 - One server instance; rate limit in memory; history is the latest 50 messages; no editing or moderation.

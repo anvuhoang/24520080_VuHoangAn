@@ -1,5 +1,16 @@
 # Deploying Homework 3
 
+**Live:** https://two4520080-vuhoangan.onrender.com (Render free tier; after a pause the first visit takes up to a minute).
+
+| Checked on 2026-12-12 | Result |
+| --------------------- | ------ |
+| `GET /healthz` | `200` |
+| `GET /api/rooms/appeal/messages` without a token | `401` |
+| "Sign in with Google" (Edge) | opens accounts.google.com |
+| Lighthouse accessibility, signed-out page, mobile | 100 |
+| Console errors on load | none |
+| Sign-in and chat with a real account | confirmed by the student |
+
 One web service serves the API and the built page. Free tiers are enough. **No value below goes into git.**
 
 ## 1. Accounts
@@ -29,7 +40,5 @@ Do not set `PUSHER_HOST`, `PUSHER_PORT`, `FIREBASE_AUTH_EMULATOR_HOST` or any ot
 1. Firebase → Authentication → Settings → Authorized domains: add `<name>.onrender.com`.
 2. Open the address in two browsers with two Google accounts. Send a message each way in both rooms.
 3. `curl -i https://<name>.onrender.com/api/rooms/appeal/messages` must answer `401`.
-4. Run Lighthouse (accessibility) on the signed-in page and note the score here.
-5. Put the address in the root README.
 
 Run one instance only: every instance would publish each message again.

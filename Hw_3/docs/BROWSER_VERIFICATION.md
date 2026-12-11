@@ -33,4 +33,4 @@ PASS  Lighthouse accessibility, mobile, signed in  (100)
 PASS  Lighthouse accessibility, desktop, signed in  (100)
 ```
 
-Not covered: the deployed service, real Google, Pusher and Atlas, other browsers, phones, screen readers.
+Not covered by this run: the deployed service (see [DEPLOY.md](DEPLOY.md) for the checks of https://two4520080-vuhoangan.onrender.com), other browsers, phones, screen readers.
