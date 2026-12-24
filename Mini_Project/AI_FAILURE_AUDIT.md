@@ -22,6 +22,7 @@
 | B10 | CSP test | A test said the local-double origins "reach `connect-src` and nothing else". Serving the doubles' images and videos needs them in `img-src` and `media-src` too. | The e2e run (media blocked). | **A decision, not a bug:** the extras (only for local doubles, refused when `NODE_ENV=production`) now reach `connect-src`, `img-src` and `media-src` (http/https only); the test was rewritten to say so, and still asserts they never reach `script-src`, `style-src`, `default-src`, frames, `base-uri` or forms. Recorded so the change of a test is visible. |
 | B11 | Test doubles | My in-memory API answered `POST /api/v2/reels` with the list, because the `GET` branch did not check the method. | A web test showed "data this app does not understand". | The branch checks the method. |
 | B12 | axe in Playwright | `AxeBuilder` refuses a page that was not made with `browser.newContext()`. | An exception in the tracker test. | A helper makes visitors in their own context. |
+| B13 | e2e stack in CI | The first CI run timed out waiting for the web server, with no clue after the web build: the stack wrote its progress to stdout, which Playwright drops, and the seed step had no time limit. | GitHub Actions, 2026-12-25 (the local run passed in 8 s). | Every step and child now writes to stderr with a timestamp; the build and seed are bounded. The rerun was green (stack ready in 4 s). The stall did not repeat, so its exact step is not proven. |
 
 ## What is still not proven
 
