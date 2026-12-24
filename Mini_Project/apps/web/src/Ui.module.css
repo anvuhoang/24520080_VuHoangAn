@@ -1,0 +1,91 @@
+/* apps/web/src/Ui.module.css — the shared look of cards, buttons and fields. Tokens only; no colour is written here. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.card h2,
+.card h3 {
+  margin: 0;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.primary {
+  composes: button;
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+}
+
+.button[aria-disabled='true'],
+.button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.input {
+  min-height: var(--tap);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger);
+  min-height: 1.5em;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a wide child must shrink, not stretch the page */
+  gap: var(--space-lg);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

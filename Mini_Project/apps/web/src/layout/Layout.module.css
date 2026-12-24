@@ -1,0 +1,120 @@
+/* apps/web/src/layout/Layout.module.css — container queries: the shell is the container, so the layout follows the space it has. */
+.shell {
+  container-type: inline-size;
+  container-name: shell;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: -4rem;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: var(--space-sm);
+  z-index: 10;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-md) var(--gutter);
+}
+
+.brand {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.nav,
+.inlineAccount {
+  display: none;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.active {
+  background: var(--color-raised);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+.menu,
+.button {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.who {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-md) var(--gutter) 3rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@container shell (min-width: 48rem) {
+  .nav,
+  .inlineAccount {
+    display: block;
+  }
+
+  .links {
+    flex-direction: row;
+  }
+
+  .menu {
+    display: none;
+  }
+}
