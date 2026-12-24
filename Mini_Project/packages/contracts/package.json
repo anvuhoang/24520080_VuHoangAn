@@ -1,0 +1,23 @@
+{
+  "name": "@s3t/contracts",
+  "private": true,
+  "type": "module",
+  "description": "Zod schemas and pure rules shared by the web app, the API and the tests",
+  "exports": {
+    "./auth": "./src/auth.ts",
+    "./media": "./src/media.ts",
+    "./post": "./src/post.ts",
+    "./football": "./src/football.ts",
+    "./dossier": "./src/dossier.ts",
+    "./reel": "./src/reel.ts",
+    "./events": "./src/events.ts",
+    "./tracker": "./src/tracker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
