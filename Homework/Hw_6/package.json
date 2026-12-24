@@ -1,0 +1,28 @@
+{
+  "name": "hw6",
+  "private": true,
+  "type": "module",
+  "description": "Lab 6 Homework 6: Man Dan FC losing-streak tracker: React 19, Express 5, Sentry, CI",
+  "workspaces": ["contracts", "api", "web"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run test --workspaces --if-present",
+    "e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

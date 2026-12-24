@@ -1,9 +1,0 @@
-{
-  "name": "@hw3/contracts",
-  "private": true,
-  "type": "module",
-  "description": "Zod schemas and the pure football rules shared by the web app and the API",
-  "exports": { "./football": "./src/football.ts", "./api": "./src/api.ts" },
-  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
-  "dependencies": { "zod": "^4.6.7" }
-}

@@ -1,0 +1,86 @@
+/* Homework/Hw_4/web/src/feed/PostCard.module.css */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 2px solid var(--color-divider);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  scroll-margin-top: var(--space-md);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.author {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* the box is reserved before the picture arrives */
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--color-raised);
+}
+
+.caption {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.action[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+}
+
+.shared {
+  color: var(--color-muted);
+}

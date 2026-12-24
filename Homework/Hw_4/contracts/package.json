@@ -1,0 +1,18 @@
+{
+  "name": "@hw4/contracts",
+  "private": true,
+  "type": "module",
+  "description": "Zod schemas shared by the web app and the API: one source for every runtime contract",
+  "exports": {
+    "./post": "./src/post.ts",
+    "./media": "./src/media.ts",
+    "./auth": "./src/auth.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

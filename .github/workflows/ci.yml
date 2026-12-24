@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [Exercise, Homework/Hw_1, Homework/Hw_2, Homework/Hw_3]
+        project: [Exercise, Homework/Hw_4, Homework/Hw_5, Homework/Hw_6]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
