@@ -1,0 +1,42 @@
+/* apps/web/src/reels/RecoilHud.module.css */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.field {
+  position: relative;
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.cross {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-divider), var(--color-divider)) center / 1px 100% no-repeat,
+    linear-gradient(var(--color-divider), var(--color-divider)) center / 100% 1px no-repeat;
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: -0.375rem 0 0 -0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.readout,
+.none {
+  margin: 0;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}

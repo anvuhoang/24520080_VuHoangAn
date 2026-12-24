@@ -1,0 +1,60 @@
+/* apps/web/src/reels/ReelPlayer.module.css */
+.reel {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.author {
+  margin: 0;
+}
+
+.time {
+  color: var(--color-muted);
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70dvh;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
+.caption {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  margin: 0;
+}
+
+.button {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+}
