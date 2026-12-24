@@ -1,0 +1,53 @@
+/* Homework/Hw_1/web/src/App.module.css */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--gutter) 0;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.who {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--gutter) 3rem;
+}
