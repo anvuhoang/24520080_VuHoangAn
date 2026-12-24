@@ -4,6 +4,26 @@ Written for: the lecturer marking Homework 4, and anyone who wants to run it.
 
 React 19 + TypeScript strict (web), Express 5 + Mongoose 8 (api), Zod contracts shared by both. Media goes **from the browser to Cloudinary** with a signature the API issues; it never passes through the API (the avatar proxy, at most 5 MB, is the one exception).
 
+## Live
+
+- Web (Render static site): **https://two4520080-vuhoangan-2.onrender.com/**
+- API (Render web service): https://two4520080-vuhoangan-1.onrender.com/api/v2/posts
+
+The static site rewrites `/api/*` to the API, so the page calls `/api/v2/...` on its own origin. Free Render services sleep when idle: the first request after a pause can take about a minute.
+
+Checked on 2026-12-25 with `curl` and in Microsoft Edge:
+
+| Check | Result |
+| ----- | ------ |
+| Page | 200, the feed renders ("No evidence has been submitted yet") |
+| `GET /api/v2/posts` through the page's origin (rewrite) and on the API | 200, `[]`: the API is connected to MongoDB Atlas (database `hw4`) |
+| CORS | the API allows exactly `https://two4520080-vuhoangan-2.onrender.com` |
+| `POST /api/v2/media/sign` with no token | 401 |
+| Headers | `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` |
+| Web build settings | the Pusher key is in the bundle; **the Firebase web settings are not**, so the live page shows "Signing in is not configured on this build" and nobody can publish on the live site yet |
+
+To finish the live sign-in: set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` on the static site and rebuild it; add its domain to Firebase *Authorized domains*; give the API a service-account file (`GOOGLE_APPLICATION_CREDENTIALS` as a Render secret file), because the token check also asks Firebase whether the token was revoked.
+
 ## What the brief asks, and where it is
 
 | Requirement | Where |
