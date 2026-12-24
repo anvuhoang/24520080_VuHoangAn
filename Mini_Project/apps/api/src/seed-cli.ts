@@ -7,4 +7,7 @@ import { seed } from './seed.ts';
 const config = readConfig();
 await mongoose.connect(config.mongoUri);
 process.stdout.write(`${JSON.stringify(await seed(models))}\n`);
-await mongoose.disconnect();
+// The data is written. disconnect() can wait on a replica-set monitor for a long time (seen in CI), so it gets 5 s,
+// then the command ends either way: a one-shot command must not keep a deploy or a test stack waiting.
+await Promise.race([mongoose.disconnect(), new Promise((resolve) => setTimeout(resolve, 5_000).unref())]);
+process.exit(0);

@@ -17,6 +17,12 @@ const children: ChildProcess[] = [];
 // Playwright drops the stdout of the web server: every step and every child writes to stderr, so a CI log shows where a start stalls
 const t0 = Date.now();
 const step = (text: string) => process.stderr.write(`[stack +${Math.round((Date.now() - t0) / 1000)}s] ${text}\n`);
+// any failure while starting ends the stack at once (children included), so Playwright reports it instead of waiting 240 s
+process.on('unhandledRejection', (error) => {
+  step(`start-up failed: ${(error as Error).message}`);
+  for (const child of children) child.kill();
+  process.exit(1);
+});
 
 const start = (args: string[], cwd: string, env: Record<string, string>) => {
   const child = spawn(process.execPath, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 2, 2] });
