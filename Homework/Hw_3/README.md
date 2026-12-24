@@ -12,7 +12,7 @@ When a result is recorded, every open browser updates at once (server-sent event
 
 ## Live URL
 
-**Not deployed yet.** `render.yaml` describes the service (one Render web service: the API serves the built web app). Steps are in [Deploy](#deploy). When it is live, the address goes here.
+**https://man-dan-fc-tracker.onrender.com/** — one Render web service (free plan): the API serves the built web app. `render.yaml` describes it; steps are in [Deploy](#deploy). A free service sleeps when idle, so the first request after a pause can take about a minute.
 
 ## Layout
 
@@ -73,6 +73,7 @@ Without `VITE_SENTRY_DSN` nothing starts and the library is not even downloaded 
 | Vitest | 25 contract + 18 API + 19 web tests pass |
 | Playwright (headless Chrome), axe WCAG 2.2 AA | 8 tests pass |
 | Lighthouse 12 (local, production build, headless) | accessibility 100, performance 100, best practices 100, SEO 100 |
+| Lighthouse 12 on the live URL (headless) | accessibility 100, performance 98, best practices 100, SEO 100 (LCP 1.7 s, CLS 0) |
 | CI | `.github/workflows/ci.yml` at the repository root runs the gates for every project |
 
 The first Lighthouse run scored performance 0.70 (a 790 kB script, uncompressed). Two changes fixed it: Sentry is loaded only when configured, and the server compresses responses.
@@ -86,7 +87,6 @@ The first Lighthouse run scored performance 0.70 (a 790 kB script, uncompressed)
 
 ## Not verified
 
-- **No live URL yet**, and Lighthouse was not run on a deployed copy.
 - **Sentry has not received a real event**: the tests use a double; no DSN was available.
 - **Data is in memory.** A restart (a free Render service sleeps) returns to the seed. That is fine for a demo, not for a real club.
 - The fan-reaction endpoint has no rate limit.

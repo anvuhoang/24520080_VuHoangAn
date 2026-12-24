@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.project }}: typecheck, lint, tests, audit, e2e
+    name: "${{ matrix.project }}: typecheck, lint, tests, audit, e2e"
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
