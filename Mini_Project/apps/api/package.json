@@ -1,0 +1,30 @@
+{
+  "name": "@s3t/api",
+  "private": true,
+  "type": "module",
+  "description": "Express 5 + Mongoose 8 API: signed direct media, posts, reels, dossiers with an atomic petition counter, the Man Dan FC tracker, change streams to Pusher",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "seed": "node --env-file-if-exists=.env src/seed-cli.ts"
+  },
+  "dependencies": {
+    "@s3t/contracts": "*",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "firebase-admin": "^14.6.0",
+    "mongoose": "^8.24.13",
+    "multer": "^2.5.0",
+    "pusher": "^5.3.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/supertest": "^7.2.1",
+    "mongodb-memory-server": "^10.4.3",
+    "supertest": "^7.3.2"
+  }
+}
