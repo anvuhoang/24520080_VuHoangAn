@@ -14,9 +14,12 @@ const webDir = fileURLToPath(new URL('../../apps/web/', import.meta.url));
 const vite = fileURLToPath(new URL('../../node_modules/vite/bin/vite.js', import.meta.url));
 const firebase = fileURLToPath(new URL('../../node_modules/firebase-tools/lib/bin/firebase.js', import.meta.url));
 const children: ChildProcess[] = [];
+// Playwright drops the stdout of the web server: every step and every child writes to stderr, so a CI log shows where a start stalls
+const t0 = Date.now();
+const step = (text: string) => process.stderr.write(`[stack +${Math.round((Date.now() - t0) / 1000)}s] ${text}\n`);
 
 const start = (args: string[], cwd: string, env: Record<string, string>) => {
-  const child = spawn(process.execPath, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'inherit', 'inherit'] });
+  const child = spawn(process.execPath, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 2, 2] });
   children.push(child);
   return child;
 };
@@ -34,10 +37,12 @@ async function waitFor(url: string, timeoutMs = 120_000) {
   }
 }
 
+step('starting the MongoDB replica set');
 const mongo = await MongoMemoryReplSet.create({ replSet: { count: 1, dbName: 's3t' }, instanceOpts: [{ launchTimeout: 60_000, port: PORTS.mongo }] });
 await startFakeCloudinary({ port: PORTS.cloudinary, ...CLOUDINARY, allowedOrigin: WEB_ORIGIN });
 await startFakePusher({ port: PORTS.pusher, ...PUSHER });
 
+step('MongoDB ready; starting the doubles and the Auth emulator');
 start([firebase, 'emulators:start', '--only', 'auth', '--project', PROJECT_ID, '--config', 'tests/e2e/firebase.json'], root, {});
 await waitFor(`http://127.0.0.1:${PORTS.auth}/`);
 
@@ -79,15 +84,19 @@ const webEnv = {
   VITE_PUSHER_HOST: '127.0.0.1',
   VITE_PUSHER_PORT: String(PORTS.pusher),
 };
-const build = spawnSync(process.execPath, [vite, 'build'], { cwd: webDir, env: { ...process.env, ...webEnv }, stdio: 'inherit' });
+step('Auth emulator ready; building the web');
+const build = spawnSync(process.execPath, [vite, 'build'], { cwd: webDir, env: { ...process.env, ...webEnv }, stdio: ['ignore', 2, 2], timeout: 180_000 });
 if (build.status !== 0) throw new Error('The web build failed.');
 
 // the demo data (4 matches, a dossier) the way a real deployment loads it: with the seed command
-const seeded = spawnSync(process.execPath, ['src/seed-cli.ts'], { cwd: apiDir, env: { ...process.env, ...apiEnv }, stdio: 'inherit' });
-if (seeded.status !== 0) throw new Error('Seeding failed.');
+step('web built; seeding');
+const seeded = spawnSync(process.execPath, ['src/seed-cli.ts'], { cwd: apiDir, env: { ...process.env, ...apiEnv }, stdio: ['ignore', 2, 2], timeout: 60_000 });
+if (seeded.status !== 0) throw new Error(`Seeding failed (status ${seeded.status}, signal ${seeded.signal}).`);
+step('seeded; starting the API');
 
 start(['src/index.ts'], apiDir, apiEnv);
 await waitFor(`http://127.0.0.1:${PORTS.api}/api/health`);
+step('API answers: the stack is ready');
 
 async function stop() {
   for (const child of children) child.kill();
