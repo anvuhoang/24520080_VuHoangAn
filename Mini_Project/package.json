@@ -1,0 +1,41 @@
+{
+  "name": "s3t-pulse",
+  "private": true,
+  "type": "module",
+  "description": "S3T Pulse: verified civic and media hub (Lab 6 mini project): React 19, Express 5, Mongoose 8, signed direct media, dual agents, CI",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tests/e2e",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run test --workspaces --if-present",
+    "audit": "node scripts/self-audit.ts",
+    "e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run audit && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.2",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "firebase-tools": "^15.39.0",
+    "globals": "^17.15.0",
+    "mongodb-memory-server": "^10.4.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.2"
+  },
+  "overrides": {
+    "mongodb": "6.22.0"
+  }
+}
