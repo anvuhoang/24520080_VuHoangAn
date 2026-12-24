@@ -12,6 +12,9 @@ Exercise/             the Lab 6 exercises: one npm workspace
   Ex_3/               Exercise 3: Playwright gates (e2e/, local stack with doubles) and the career note
   shared/contracts/   Zod schemas shared by the web app, the API and the tests
   docs/               project rules, decomposition, prompt log, failure audit, verification log
+Homework/Hw_1/            Lab 6 homework 1: evidence feed, Cloudinary signed upload (own workspace, own `npm run verify`)
+Homework/Hw_2/            Lab 6 homework 2: MCP server (3 tools) and bounded QA agent (own workspace)
+Homework/Hw_3/            Lab 6 homework 3: Man Dan FC streak tracker with Sentry (own workspace)
 .github/workflows/    the gates below, on every push and pull request
 ```
 

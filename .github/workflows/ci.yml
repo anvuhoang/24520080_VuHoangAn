@@ -1,4 +1,4 @@
-# .github/workflows/ci.yml — the quality gates of AGENTS.md on every push and pull request.
+# .github/workflows/ci.yml — the quality gates of AGENTS.md on every push and pull request, for the Lab 6 exercises and homeworks.
 name: Quality gates
 
 on:
@@ -10,36 +10,41 @@ permissions:
 
 jobs:
   verify:
-    name: typecheck, lint, unit, audit, e2e
+    name: ${{ matrix.project }}: typecheck, lint, tests, audit, e2e
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Exercise, Homework/Hw_1, Homework/Hw_2, Homework/Hw_3]
     defaults:
       run:
-        working-directory: Exercise
+        working-directory: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: Exercise/package-lock.json
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
       - run: npm ci
-      - name: TypeScript strict check
-        run: npm run typecheck
-      - name: Lint
-        run: npm run lint
-      - name: Unit and integration tests
-        run: npm run test
-      - name: Secret and accessibility audit (the MCP tools of this repository)
-        run: npm run audit
-      - name: Install the browser
+      - name: Install the browser (headless Chromium)
         run: npx playwright install --with-deps chromium
-      - name: End-to-end tests
-        run: npm run e2e
+      - name: TypeScript strict check (tsc --noEmit)
+        run: npm run typecheck
+      - name: Lint (zero warnings)
+        run: npm run lint
+      - name: Unit and integration tests (Vitest)
+        run: npm run test
+      - name: Self-audit with the MCP tools of this project (where the project has one)
+        run: npm run audit --if-present
+      - name: End-to-end tests (headless Playwright, where the project has them)
+        run: npm run e2e --if-present
       - name: Keep the traces of a failed run
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-results
-          path: Exercise/test-results/
+          name: playwright-results-${{ strategy.job-index }}
+          path: ${{ matrix.project }}/test-results/
           retention-days: 7
+          if-no-files-found: ignore
