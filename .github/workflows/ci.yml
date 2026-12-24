@@ -1,4 +1,4 @@
-# .github/workflows/ci.yml — the quality gates of AGENTS.md on every push and pull request, for the Lab 6 exercises and homeworks.
+# .github/workflows/ci.yml — the quality gates of AGENTS.md on every push and pull request, for the Lab 6 exercises, homeworks and mini project.
 name: Quality gates
 
 on:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [Exercise, Homework/Hw_4, Homework/Hw_5, Homework/Hw_6]
+        project: [Exercise, Homework/Hw_4, Homework/Hw_5, Homework/Hw_6, Mini_Project]
     defaults:
       run:
         working-directory: ${{ matrix.project }}

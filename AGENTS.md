@@ -15,6 +15,7 @@ Exercise/             the Lab 6 exercises: one npm workspace
 Homework/Hw_4/    Lab 6 homework 4: evidence feed, Cloudinary signed upload (own workspace, own `npm run verify`)
 Homework/Hw_5/    Lab 6 homework 5: MCP server (3 tools) and bounded QA agent (own workspace)
 Homework/Hw_6/    Lab 6 homework 6: Man Dan FC streak tracker with Sentry (own workspace)
+Mini_Project/     Lab 6 mini project: S3T Pulse hub (apps/web, apps/api, packages/contracts, packages/mcp-audit, tests/e2e; own workspace, own `npm run verify`, own AGENTS.md)
 .github/workflows/    the gates below, on every push and pull request
 ```
 
