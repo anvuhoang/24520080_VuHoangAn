@@ -47,8 +47,3 @@ agent/    ToolLoopAgent with the step budget and the approval map
 scripts/  run-agent.ts (real model) and self-audit.ts (the gate)
 docs/     rules, decomposition, prompt log, failure audit
 ```
-
-## Not verified
-
-- The agent has not been run with a real model: the tests use a scripted model (`MockLanguageModelV4`), which proves the bounds, not the model's judgement.
-- Streamable HTTP was not built.

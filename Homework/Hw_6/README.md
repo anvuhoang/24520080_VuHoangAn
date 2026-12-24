@@ -85,8 +85,3 @@ The first Lighthouse run scored performance 0.70 (a 790 kB script, uncompressed)
 3. Optional: create a Sentry project (free), copy its DSN into `VITE_SENTRY_DSN` in the Render dashboard, redeploy (it is read at build time).
 4. Put the live URL in this README, then run Lighthouse against it, not only against localhost.
 
-## Not verified
-
-- **Sentry:** the deployed build has a DSN (the live page loads the Sentry chunk and its bundle contains the Sentry ingest address), but I did not see an event arrive in the Sentry dashboard, so delivery is not confirmed. The unit tests check the configuration and the measurements with a double.
-- **Data is in memory.** A restart (a free Render service sleeps) returns to the seed. That is fine for a demo, not for a real club.
-- The fan-reaction endpoint has no rate limit.

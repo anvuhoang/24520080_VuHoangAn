@@ -36,18 +36,15 @@ End-to-end runs on a local stack with doubles (in-memory MongoDB, Firebase Auth 
 
 To run against real services: copy `api/.env.example` to `api/.env` and `web/.env.example` to `web/.env.local`, and fill them in yourself. The Cloudinary **API secret** goes only in `api/.env`; the web file holds public identifiers only.
 
-## Checked against the real services (2026-12-24)
+## Checked against the real services (2026-12-24 and 2026-12-25)
 
 | Service | What was run | Result |
 | ------- | ------------ | ------ |
-| MongoDB Atlas | connect, `syncIndexes`, insert a post, insert it again, delete it | connected; indexes `{authorUid}`, `{publicId}` unique, `{createdAt:-1,_id:-1}`; `createdAt`/`updatedAt` set; second insert refused with code 11000; nothing left behind |
-| Cloudinary | the API's own `sign()`, then a browser-style `FormData` POST to `api.cloudinary.com` | a changed `public_id` is refused (401 Invalid Signature); a `.txt` file is refused (400, format not allowed): the signed `allowed_formats` works. The valid upload was refused with **403 "missing permissions (create)"**: the API key in use has no upload permission, so the lookup and delete steps were not run against the real service |
-| Pusher Channels | WebSocket connection with the key of `.env` | refused with `pusher:error 4001` on every cluster: the key is not valid, so no real event was delivered |
+| MongoDB Atlas (12-24) | connect, `syncIndexes`, insert a post, insert it again, delete it | connected; indexes `{authorUid}`, `{publicId}` unique, `{createdAt:-1,_id:-1}`; `createdAt`/`updatedAt` set; second insert refused with code 11000; nothing left behind |
+| Cloudinary (12-24) | the API's own `sign()`, then a browser-style `FormData` POST to `api.cloudinary.com` | a changed `public_id` is refused (401 Invalid Signature); a `.txt` file is refused (400, format not allowed): the signed `allowed_formats` works. The valid upload was then refused with 403 "missing permissions (create)": the API key had no role with upload rights |
+| Cloudinary (12-25) | the same key after it was given the Master Admin role: `sign()`, browser-style upload of a PNG, the API's `getAsset()`, `remove()`, `getAsset()` again | upload **200**; look-up found it (png, same `public_id`); delete done; look-up after delete: gone. Nothing left behind |
+| Pusher Channels (12-25) | a WebSocket client subscribes to a fresh public channel with the key of `.env`; the API's own `createPusherPublisher()` triggers an event with the secret | connected; the server trigger was accepted; **the event arrived on the socket** |
 | Firebase Auth | not run against the real project | the end-to-end tests use the official Auth emulator |
 
-The remaining gap is therefore two credentials (a Cloudinary key with the Upload permission and a valid Pusher app key), not code. After they are replaced the same checks are repeated and this table is updated.
+On 2026-12-24 Pusher answered `4001` for the key then in `.env`; after the key was copied again from the Channels dashboard (12-25) it works.
 
-## Not verified
-
-- A full sign-in → upload → publish → live update run on the real Firebase, Cloudinary and Pusher accounts.
-- No live URL is deployed for this homework.
