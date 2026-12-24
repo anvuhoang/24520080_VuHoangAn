@@ -23,14 +23,15 @@
 | B11 | Test doubles | My in-memory API answered `POST /api/v2/reels` with the list, because the `GET` branch did not check the method. | A web test showed "data this app does not understand". | The branch checks the method. |
 | B12 | axe in Playwright | `AxeBuilder` refuses a page that was not made with `browser.newContext()`. | An exception in the tracker test. | A helper makes visitors in their own context. |
 | B13 | e2e stack in CI | The first CI run timed out waiting for the web server, with no clue after the web build: the stack wrote its progress to stdout, which Playwright drops, and the seed step had no time limit. | GitHub Actions, 2026-12-25 (the local run passed in 8 s). | Every step and child now writes to stderr with a timestamp; the build and seed are bounded. The rerun was green (stack ready in 4 s). The stall did not repeat, so its exact step is not proven. |
+| B14 | Deployment on Render | The first build failed with `vite: not found`: with `NODE_ENV=production` set for the service, `npm ci` skips devDependencies, and Vite is one. The API also started with a placeholder `CLIENT_ORIGIN`. | Render build log; a CORS check with `curl`. | Build command `npm ci --include=dev && …`; `CLIENT_ORIGIN` set to the real host and re-checked. The demo data was loaded with the project's own seed command against the live database. |
 
 ## What is still not proven
 
-- **No real service was run from this folder.** Firebase, Cloudinary, Pusher, MongoDB Atlas and Sentry were only represented by doubles and emulators here (the homeworks' real-service checks are in their READMEs). A change stream on Atlas was not run; it was run on an in-memory replica set.
+- **Real services:** the live site (2026-12-25) reads from MongoDB Atlas and was seeded there; Firebase, Cloudinary and Pusher are configured on it, but no signed-in action (publish, upload, live event, petition) was run on the live site. The Hw_4 checks show a real Cloudinary upload and a real Pusher event with the same keys.
 - **Sentry:** the code is tested with a fake Sentry (init options, measurements, error capture). No event from this build reached a real Sentry project.
 - **WebMCP:** the page registers on whatever `document.modelContext` or `navigator.modelContext` offers. Tests use a stand-in built from the documentation; a real browser with WebMCP enabled was not tried, and `requestUserInteraction` is covered by a unit test only.
 - **"60 fps":** the app does not encode video. The HUD runs on `requestAnimationFrame` and shows the rate it measures; the e2e asserts at least 20 fps in headless Chrome on a synthetic clip.
-- **Lighthouse** was run once, on the local build with mobile emulation (see the README for the numbers); not on a deployed URL, because none exists.
+- **Lighthouse** ran on the local build and on the live site (numbers in the README); performance on the free Render host varies between runs.
 - **Agent with a real model:** not run; the tests use a scripted model.
 - **Not built (bonus items):** Postgres, the remote MCP pull-request reviewer, Streamable HTTP.
 

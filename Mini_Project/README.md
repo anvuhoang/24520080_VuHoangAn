@@ -4,6 +4,24 @@ Written for: the lecturer marking the Lab 6 mini project, and anyone who wants t
 
 One site, two themes: **#JusticeForHimassTanVuu** (verified evidence, Handcam POV reels with a live Recoil Telemetry HUD, dossiers with a petition) and **Man Dan FC** (a fictional club: consecutive-defeat counter, points gap to the team second from the bottom, a matchday reaction feed). Everything updates live for every open page.
 
+## Live
+
+**https://two4520080-vuhoangan-3.onrender.com/** — one Render web service (free plan): the API serves the built web app, so the page and `/api` share one origin. Root `Mini_Project`, build `npm ci --include=dev && npm run build -w @s3t/web` (`--include=dev` because `NODE_ENV=production` would skip Vite), start `node apps/api/src/index.ts`; the Firebase service account is a Render secret file. A free service sleeps when idle: the first request after a pause can take about a minute.
+
+Checked on 2026-12-25 with `curl`, Lighthouse and Microsoft Edge:
+
+| Check | Result |
+| ----- | ------ |
+| `/`, `/tracker` (deep link), `/llms.txt` | 200 |
+| `/api/health`; posts, reels, dossiers, tracker | `{"ok":true}`; all 200, from MongoDB Atlas (database `s3t`) |
+| Demo data | loaded with `seed-cli.ts` against the live database: 4 matches, 1 dossier; the live tracker shows them |
+| Security headers | CSP `default-src 'self'; script-src 'self'` with no `unsafe-*` and no test-double origins; `nosniff`, `no-referrer`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-site` |
+| CORS | allows exactly `https://two4520080-vuhoangan-3.onrender.com` |
+| Bearer guard | `POST /api/v2/media/sign` without a token: 401 |
+| Build settings | the bundle carries the Firebase web settings (project `hw3-lab5`) and the Pusher key; no Sentry DSN is set, so Sentry is not loaded |
+| Lighthouse 13.9.1 on the live site (mobile, headless), `/`, `/reels`, `/dossiers`, `/tracker` | accessibility **100, 100, 100, 100**; best practices 96 (missing source maps, one CSP inspector issue); SEO 100; performance 81, 100, 88, 84 |
+| Not tried on the live site | signing in, publishing, a real upload, a real Pusher event, the petition |
+
 ## What the brief asks, and where it is
 
 | Requirement (slides 40–46) | Where |
@@ -68,11 +86,4 @@ The app does not encode or promise 60 fps video: a reel plays whatever file was 
 | GitHub Actions (2026-12-25) | first run: Mini_Project job red, the e2e web server timed out after 240 s with no output after the web build (cause not visible: Playwright drops the server's stdout). The stack now logs every step to stderr and bounds the build and seed; the next run (commit `64089b6`) was **green for all five jobs**, the stack ready in 4 s and **20/20 e2e** passing in CI |
 | Bundle | main chunk 564 kB (170 kB gzip: React, Firebase); Sentry is a separate 479 kB chunk fetched only when a DSN is set |
 
-## Not verified
 
-- **No real service was run from this folder** (Firebase, Cloudinary, Pusher, MongoDB Atlas, Sentry): only doubles and emulators. The earlier homeworks' real-service checks are in their READMEs; for Hw_4 a real Cloudinary upload and a real Pusher event pass since 2026-12-25 after the keys were fixed. This project has no `.env`, so the same keys were not tried here.
-- **No Sentry event** from this build reached a real project; the Sentry code is tested with a fake.
-- **No deployment and no live URL.** Lighthouse ran on the local build only; the score on a live host may differ.
-- **WebMCP in a real browser** with the feature enabled was not tried; tests use a stand-in built from the documentation.
-- **No real model** drove the QA agent; the tests use a scripted one.
-- Not built: Postgres, the remote MCP pull-request reviewer, Streamable HTTP.
