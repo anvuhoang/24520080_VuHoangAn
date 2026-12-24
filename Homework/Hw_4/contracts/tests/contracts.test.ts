@@ -112,6 +112,10 @@ describe('SignRequestSchema', () => {
 });
 
 describe('ownsPublicId', () => {
+  it('accepts a name of 64 characters and refuses 65', () => {
+    expect(ownsPublicId('u', `evidence/u/${'a'.repeat(64)}`)).toBe(true);
+    expect(ownsPublicId('u', `evidence/u/${'a'.repeat(65)}`)).toBe(false);
+  });
   it('accepts a file in the folder of the user', () => {
     expect(ownsPublicId('uid-1', 'evidence/uid-1/3f2a_B-9')).toBe(true);
   });

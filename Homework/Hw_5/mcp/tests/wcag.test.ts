@@ -50,6 +50,9 @@ describe('parseSnapshot', () => {
 });
 
 describe('checkUrl', () => {
+  it.each(['file://localhost/etc/passwd', 'file://127.0.0.1/C:/Windows/win.ini', 'ftp://localhost/x', 'javascript://localhost/%0Aalert(1)'])('refuses the scheme of %s even on an allowed host', (url) => {
+    expect(() => checkUrl(url)).toThrow(/Only http and https/);
+  });
   it.each(['http://localhost:5173/', 'http://127.0.0.1:3000/a?b=1', 'https://localhost/', 'http://[::1]:8080/'])('allows %s', (url) => {
     expect(checkUrl(url).href).toBe(new URL(url).href);
   });
@@ -111,6 +114,6 @@ describe('auditRoute in a real headless browser', () => {
   });
 
   it('fails, with the browser error, on a page that is not there (the tool then answers isError)', async () => {
-    await expect(auditRoute(`${pages.origin}/nope`, { channel })).rejects.toThrow(/ERR_HTTP_RESPONSE_CODE_FAILURE|404/);
+    await expect(auditRoute(`${pages.origin}/nope`, { channel })).rejects.toThrow(/HTTP 404|ERR_HTTP_RESPONSE_CODE_FAILURE/);
   });
 });

@@ -18,3 +18,7 @@
 - No real model has driven the agent here; a scripted model proves the limits, not the judgement.
 - The fixer handles the patterns in its tests. Other patterns are skipped, not guessed.
 - The deck's claims about the `ToolLoopAgent` API were checked against the installed package, not against a live provider.
+
+## Mutation check
+
+Five one-line changes: step limit 15 → 150; approval map gating `readOnlyHint === false` instead of "not read-only"; credentials in a URL accepted; host allow-list removed; scheme check removed. Four were caught at once. **One survived: nothing tested the scheme check** (A9). With the scheme check gone, `file://localhost/etc/passwd` passes the host check (the host is `localhost`) and the browser would be asked to open a local file. Tests for `file:`, `ftp:` and `javascript:` on an allowed host were added; the mutant is now caught. The mcp suite has 102 tests (98 + 4), the agent suite 14.

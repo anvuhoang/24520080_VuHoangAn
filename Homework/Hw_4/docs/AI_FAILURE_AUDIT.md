@@ -16,3 +16,7 @@
 - Real Cloudinary: a changed `public_id` was refused (401) and a `.txt` file was refused (400); a valid upload, the Admin API lookup, the oversize check and the delete were **not** run because the key lacks the `create` permission. An expired timestamp was not tried.
 - Real Pusher delivery: not run (the key is refused).
 - A full run on real Firebase: not run.
+
+## Mutation check
+
+Six one-line changes were made and the tests run: the signature loses its `signature` exclusion; the API secret is left out of the hash; the ownership prefix check is removed; the name-length cap is raised to 640; the size limit is multiplied by 100; the ownership check in the posts route is removed. Five were caught at once. **One survived: nothing tested the 64-character cap on a name** (B9). A test was added (accepts 64, refuses 65); the mutant is now caught. The 41 contract tests, 92 API tests and 64 web tests pass.

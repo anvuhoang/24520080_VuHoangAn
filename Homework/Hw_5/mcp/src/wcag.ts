@@ -88,7 +88,9 @@ export async function auditRoute(rawUrl: string, { hosts, channel = process.env[
     });
     const page = await context.newPage();
     page.setDefaultTimeout(timeoutMs);
-    await page.goto(url.href, { waitUntil: 'load', timeout: timeoutMs });
+    const response = await page.goto(url.href, { waitUntil: 'load', timeout: timeoutMs });
+    // Some browsers refuse an error page, others show it: an error page is never audited as if it were the page that was asked for
+    if (response && response.status() >= 400) throw new Error(`The page answered HTTP ${response.status()}.`);
     const title = await page.title();
     const lang = await page.locator('html').getAttribute('lang');
     const violations = parseSnapshot(await page.locator('body').ariaSnapshot());
