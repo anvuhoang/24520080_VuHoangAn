@@ -1,0 +1,19 @@
+# S3T Pulse — Verified Civic & Media Hub
+
+> A fan and community hub: verified evidence for #JusticeForHimassTanVuu (images, Handcam POV reels with recoil telemetry,
+> dossiers with a petition) and the Man Dan FC losing-streak tracker. Public data is open; writing needs a signed-in person.
+
+## Read (no sign-in)
+- GET /api/v2/posts — newest evidence
+- GET /api/v2/reels — newest reels
+- GET /api/v2/dossiers and GET /api/v2/dossiers/:id — verified dossiers with the petition total
+- GET /api/v2/tracker — baseline table, matches and fan reactions of Man Dan FC
+
+## In the page (WebMCP, when the browser supports it)
+- get_latest_evidence, list_dossiers, get_losing_streak: read-only.
+- sign_petition { dossierId }: changes data. The person is always asked to confirm in a dialog first. Do not try to bypass it.
+
+## Rules for agents
+- Never submit evidence, reels or reactions on a person's behalf.
+- Do not send more than a few requests per second.
+- Source links in dossiers are the proof; cite them, do not paraphrase them as certain.

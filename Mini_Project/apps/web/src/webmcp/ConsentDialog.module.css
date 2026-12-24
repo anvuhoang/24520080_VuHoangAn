@@ -1,0 +1,45 @@
+/* apps/web/src/webmcp/ConsentDialog.module.css */
+.dialog {
+  max-width: min(28rem, 92vw);
+  padding: var(--space-lg);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.title {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 0;
+}
+
+.allow,
+.deny {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+}
+
+.allow {
+  background: var(--color-accent);
+  color: var(--color-ink-on-accent);
+}
+
+.deny {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
